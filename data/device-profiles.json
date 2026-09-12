@@ -1,0 +1,98 @@
+{
+  "devices": [
+    {
+      "id": "smart_light",
+      "label": "Smart Light",
+      "icon": "💡",
+      "description": "Wi-Fi RGB bulb or LED strip",
+      "booleanSymptoms": [
+        "connectivity_disconnected", "connectivity_connected", "power_off", "power_on",
+        "user_report_far_from_router", "interference_present", "firmware_updating",
+        "account_recent_change"
+      ],
+      "sensorSymptoms": ["signal"]
+    },
+    {
+      "id": "smart_lock",
+      "label": "Smart Lock",
+      "icon": "🔒",
+      "description": "Connected deadbolt with hub bridge",
+      "booleanSymptoms": [
+        "connectivity_disconnected", "connectivity_connected", "power_off", "power_on",
+        "user_report_far_from_router", "battery_low", "battery_critical",
+        "firmware_updating", "account_recent_change"
+      ],
+      "sensorSymptoms": ["signal"]
+    },
+    {
+      "id": "smart_camera",
+      "label": "Smart Camera",
+      "icon": "📷",
+      "description": "Indoor or outdoor IP security camera",
+      "booleanSymptoms": [
+        "connectivity_disconnected", "connectivity_connected", "response_unresponsive",
+        "response_slow", "user_report_far_from_router", "battery_low", "battery_critical",
+        "cloud_outage", "firmware_updating", "interference_present", "account_recent_change"
+      ],
+      "sensorSymptoms": ["signal", "temperature"]
+    },
+    {
+      "id": "smart_plug",
+      "label": "Smart Plug",
+      "icon": "🔌",
+      "description": "Wi-Fi outlet with energy monitoring",
+      "booleanSymptoms": [
+        "connectivity_disconnected", "connectivity_connected", "power_off", "power_on",
+        "response_unresponsive", "response_slow", "user_report_far_from_router",
+        "cloud_outage", "firmware_updating", "account_recent_change"
+      ],
+      "sensorSymptoms": ["signal"]
+    },
+    {
+      "id": "smart_thermostat",
+      "label": "Smart Thermostat",
+      "icon": "🌡️",
+      "description": "Wi-Fi programmable thermostat",
+      "booleanSymptoms": [
+        "connectivity_disconnected", "connectivity_connected", "response_unresponsive",
+        "response_slow", "user_report_far_from_router", "battery_low", "cloud_outage",
+        "firmware_updating", "account_recent_change"
+      ],
+      "sensorSymptoms": ["signal", "temperature"]
+    },
+    {
+      "id": "multiple_devices",
+      "label": "Multiple Devices",
+      "icon": "🌐",
+      "description": "Hub / gateway / whole-home network issue",
+      "booleanSymptoms": [
+        "gateway_offline", "response_slow", "devices_affected_multiple",
+        "cloud_outage", "device_count_high", "isp_outage", "firmware_updating"
+      ],
+      "sensorSymptoms": []
+    }
+  ],
+  "booleanSymptoms": [
+    { "id": "connectivity_disconnected", "type": "connectivity", "value": "disconnected", "label": "App shows the device as disconnected", "defaultCf": 0.90 },
+    { "id": "connectivity_connected", "type": "connectivity", "value": "connected", "label": "App shows the device as connected", "defaultCf": 0.80 },
+    { "id": "power_off", "type": "power", "value": "off", "label": "Physical wall switch is off", "defaultCf": 1.00 },
+    { "id": "power_on", "type": "power", "value": "on", "label": "Physical wall switch is on", "defaultCf": 1.00 },
+    { "id": "gateway_offline", "type": "gateway", "value": "offline", "label": "Hub heartbeat missing / gateway unreachable", "defaultCf": 0.90 },
+    { "id": "response_unresponsive", "type": "response", "value": "unresponsive", "label": "Device does not respond at all", "defaultCf": 0.85 },
+    { "id": "response_slow", "type": "response", "value": "slow", "label": "Device responds, but slowly", "defaultCf": 0.80 },
+    { "id": "devices_affected_multiple", "type": "devices_affected", "value": "multiple", "label": "More than one device is affected", "defaultCf": 0.85 },
+    { "id": "user_report_far_from_router", "type": "user_report", "value": "far_from_router", "label": "You believe the device is far from the router", "defaultCf": 0.70 },
+    { "id": "battery_low", "type": "battery", "value": "low", "label": "Battery indicator shows low", "defaultCf": 0.80 },
+    { "id": "battery_critical", "type": "battery", "value": "critical", "label": "Battery indicator shows critical, or device is beeping a low-battery warning", "defaultCf": 0.90 },
+    { "id": "cloud_outage", "type": "cloud", "value": "outage", "label": "Manufacturer's status page reports a service outage", "defaultCf": 0.85 },
+    { "id": "firmware_updating", "type": "firmware", "value": "updating", "label": "Device LED is blinking in the firmware-update pattern", "defaultCf": 0.75 },
+    { "id": "interference_present", "type": "interference", "value": "present", "label": "Many other 2.4GHz devices nearby (microwaves, baby monitors, Bluetooth)", "defaultCf": 0.60 },
+    { "id": "device_count_high", "type": "device_count", "value": "high", "label": "More than ~30 devices are paired to this hub", "defaultCf": 0.70 },
+    { "id": "isp_outage", "type": "isp", "value": "outage", "label": "Router's internet/WAN light is off, or the ISP confirms an outage", "defaultCf": 0.85 },
+    { "id": "account_recent_change", "type": "account", "value": "recent_password_change", "label": "You changed your account password or 2FA recently", "defaultCf": 0.60 }
+  ],
+  "sensorSymptoms": [
+    { "id": "signal", "type": "signal", "label": "Wi-Fi signal strength", "unit": "dBm", "min": -100, "max": -30, "default": -70, "fuzzySet": "signal" },
+    { "id": "temperature", "type": "temperature", "label": "Device surface temperature", "unit": "°C", "min": 20, "max": 100, "default": 40, "fuzzySet": "temperature" }
+  ]
+}

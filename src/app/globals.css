@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-paper: #ede8dc;
+  --color-paper-dark: #e3dccb;
+  --color-surface: #f8f5ec;
+  --color-ink: #2a241d;
+  --color-ink-soft: #6b6152;
+  --color-line: #d8cfba;
+  --color-copper: #a85d27;
+  --color-copper-dark: #8a4a1e;
+  --color-verdigris: #3f6d5f;
+  --color-verdigris-dark: #2f544a;
+  --color-alert: #a63a2c;
+  --color-amber: #b8862e;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background-color: var(--color-copper);
+  color: var(--color-surface);
+}
+
+/* Visible keyboard focus everywhere — no outline: none anywhere in this project. */
+:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
