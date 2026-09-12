@@ -221,3 +221,14 @@ classic production-rule systems (OPS5/CLIPS-style conflict resolution), MYCIN
 (certainty factors), and naive-Bayes classification (log-odds evidence
 combination). Originally prototyped in Python with `experta`; this version has
 no Python dependency.
+
+## Team
+
+A Knowledge-Based Systems course project by:
+
+- Abdallah Abdelraheem
+- Moaz Reda
+- Mahmoud Ahmed Arafa
+- Mohamed Mahmoud Salem
+- Antoine Gamil
+- Youssef Samer Hamdy
