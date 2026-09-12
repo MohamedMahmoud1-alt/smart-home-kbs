@@ -6,8 +6,7 @@ certainty factors and a naive-Bayes posterior), and a hypothesis-aware conflict
 resolution step — rebuilt from an earlier Python/Jupyter prototype into a
 TypeScript/Next.js web app.
 
-**Live demo:** deploy this repo to Vercel (see below) — there's no hosted instance
-in this repo by default.
+**Live demo:** https://smart-home-kbs.vercel.app
 
 ## Why this exists
 
